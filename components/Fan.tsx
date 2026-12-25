@@ -5,12 +5,31 @@ import ProductCard from "./ProductCard";
 import type { Perfume } from "@/lib/catalog";
 
 const SLOTS = [-5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5];
+const SECONDS = 2;
 
 // Cards start stacked and fan open while the section scrolls up over the hero.
 export default function Fan({ title, perfumes }: { title: string; perfumes: Perfume[] }) {
   const ref = useRef<HTMLElement>(null);
   const [at, setAt] = useState(0);
   const n = perfumes.length;
+  const [seen, setSeen] = useState(false);
+  const [stopped, setStopped] = useState(false);
+
+  useEffect(() => {
+    if (!ref.current) return;
+    const watch = new IntersectionObserver(([e]) => setSeen(e.isIntersecting), { threshold: 0.4 });
+    watch.observe(ref.current);
+    return () => watch.disconnect();
+  }, []);
+
+  // Turns on its own. Waits while a card is being looked at; `at` restarts the clock after an arrow click.
+  useEffect(() => {
+    if (!seen || stopped) return;
+    const t = setInterval(() => {
+      if (!ref.current?.querySelector(".card:hover, .card.open, :focus-visible")) setAt((i) => i + 1);
+    }, SECONDS * 1000);
+    return () => clearInterval(t);
+  }, [at, seen, stopped]);
 
   useEffect(() => {
     const el = ref.current;
@@ -26,7 +45,10 @@ export default function Fan({ title, perfumes }: { title: string; perfumes: Perf
 
   return (
     <section className="fan" ref={ref}>
-      <header className="head"><h2>{title}</h2><Link href="/shop">See all</Link></header>
+      <header className="head">
+        <h2>{title}</h2>
+        <span><button className="hold" onClick={() => setStopped(!stopped)}>{stopped ? "Play" : "Pause"}</button><Link href="/shop">See all</Link></span>
+      </header>
       <div className="fan-stage">
         {/* A ring keyed by position: a card keeps sliding until it is off screen, then it is removed. */}
         {n > 0 && SLOTS.map((d) => {

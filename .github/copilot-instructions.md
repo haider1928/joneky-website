@@ -26,3 +26,8 @@ Work on one task at a time, on a branch, and open a pull request.
 ## Collections (patch 4)
 - Admin must control each collection's title, fallback colour and background image (upload to Supabase Storage).
 - Each perfume has `audience`: "her", "him" or "unisex". "For her" and "For him" are built from it (`inCollection`).
+
+## Product card (patch 5)
+- `components/ProductCard.tsx` is the only product card. Use it everywhere.
+- New perfume fields: `scene` (3:4 background with a plinth), `stand` (0 to 1, where the bottle sits), `ink`, `feel`, `lasts`. Admin must edit all of them and upload scene and cut-out to Storage. `color` is gone.
+- All catalogue values are invented demo data. Replace with real data before publishing.

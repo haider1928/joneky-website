@@ -27,6 +27,8 @@ export default function EliteCase({ title, perfumes }: { title: string; perfumes
         </div>
         <div className="elite-info" aria-live="polite">
           <h3><Link href={`/perfumes/${p.slug}`}>{p.name}</Link></h3>
+          <p className="scent">{p.feel}</p>
+          <p className="scent">{[...p.notes.top, ...p.notes.heart, ...p.notes.base].join(" · ")}</p>
           <p>{rupees(p.price)} · {stockLabel(p.stock)}</p>
           <AddButton slug={p.slug} className="btn pill-btn" disabled={p.stock === 0}>Add to bag</AddButton>
         </div>

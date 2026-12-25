@@ -5,7 +5,7 @@ import "@fontsource/jost/400.css";
 import "@fontsource/jost/500.css";
 import "./globals.css";
 import BagProvider, { BagButton } from "@/components/Bag";
-import { getPerfumes, isSample } from "@/lib/catalog";
+import { getPerfumes } from "@/lib/catalog";
 import { content as c } from "@/lib/content";
 
 export const metadata: Metadata = {
@@ -21,7 +21,6 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     <html lang="en">
       <body>
         <BagProvider perfumes={perfumes}>
-          {isSample && <p className="sample">Preview: prices, stock, notes and collections are sample data.</p>}
           <header className="bar">
             <Link href="/" className="logo">{logo}</Link>
             <nav><Link href="/shop">Shop</Link><Link href="/#elite">Elite</Link><Link href="/#testers">Testers</Link></nav>

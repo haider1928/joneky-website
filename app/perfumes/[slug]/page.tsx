@@ -24,10 +24,11 @@ export default async function Product({ params }: Props) {
   return (
     <main>
       <section className="product">
-        <div className="shot" style={{ background: p.color }}><img src={p.image} alt={`${p.name} bottle`} /></div>
+        <div className="shot"><ProductCard p={p} /></div>
         <div className="wrap">
           <h1>{p.name}</h1>
           <p className="price">{rupees(p.price)} <span>{p.sizeMl} ml · {stockLabel(p.stock)}</span></p>
+          <p className="about">{p.feel} Lasts {p.lasts}.</p>
           <div className="actions">
             <AddButton slug={p.slug} disabled={p.stock === 0}>Add bottle to bag</AddButton>
             {p.tester && <AddButton slug={p.slug} kind="tester" className="btn ghost">Add {p.tester.sizeMl} ml tester, {rupees(p.tester.price)}</AddButton>}

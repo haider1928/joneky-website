@@ -11,6 +11,6 @@ export const content = {
   },
   iconsTitle: "Shop the icons",
   eliteTitle: "The Elite collection",
-  feature: { slug: "elixir", word: "ELIXIR", title: "Start with a tester", text: "A screen cannot carry scent. Wear it for a day, then decide on the full bottle." },
-  featured: ["oud-royale", "noir", "oud-sultan", "amethyste", "ambre-dore", "emeraude", "rouge"],
+  feature: { slug: "oud-royale", word: "ROYALE", title: "Start with a tester", text: "A screen cannot carry scent. Wear it for a day, then decide on the full bottle." },
+  featured: ["oud-royale", "rouge", "oud-sultan", "azur", "amethyste", "santal", "emeraude", "oud-blanc", "ambre-dore", "oud-noir"],
 };

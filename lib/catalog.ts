@@ -2,29 +2,28 @@ export type Perfume = {
   slug: string;
   name: string;
   image: string; // transparent cut-out
-  color: string; // flat card colour
-  ink: string; // text colour on that card
+  scene: string; // 3:4 card background with a plinth
+  stand: number; // where the bottle stands, as a share of the scene height (0 to 1)
+  ink: string; // text colour on the top of the scene
   sizeMl: number;
   price: number; // PKR
   stock: number | null; // null hides the counter
   elite: boolean; // shown in the Elite display case
   collection: string; // Collection slug
   audience: "her" | "him" | "unisex";
+  feel: string; // one line about the scent
+  lasts: string;
   notes: { top: string[]; heart: string[]; base: string[] };
   tester: { sizeMl: number; price: number } | null;
 };
 
 export type Collection = { slug: string; lead: string; name: string; color: string; background: string };
 
-// While true, the site shows a "sample data" bar.
-export const isSample = true;
-
 const collections: Collection[] = (
   [
     ["royal-oud", "The Royal", "OUD", "#2a211b"],
     ["jewels", "The Jewel", "TONES", "#2a0a22"],
     ["warm", "Amber and", "WOOD", "#4a2c1b"],
-    ["signature", "Our", "SIGNATURES", "#451017"],
     ["for-her", "For", "HER", "#8a555c"],
     ["for-him", "For", "HIM", "#1d1d1f"],
   ] as const
@@ -33,36 +32,27 @@ const collections: Collection[] = (
 const light = "#f4ecdd";
 const dark = "#1a130b";
 
-// [slug, name, collection, price, stock, elite, colour, ink, top, heart, base]
-type Row = [string, string, string, number, number, boolean, string, string, string, string, string];
+// slug, name, collection, audience, price, stock, elite, stand, ink, lasts, top, heart, base, feel
+type Row = [string, string, string, Perfume["audience"], number, number, boolean, number, string, string, string, string, string, string];
 const rows: Row[] = [
-  ["oud-royale", "Oud Royale", "royal-oud", 7800, 6, true, "#1e5a48", light, "Saffron", "Rose", "Oud"],
-  ["oud-sultan", "Oud Sultan", "royal-oud", 7500, 9, true, "#c8a252", dark, "Cinnamon", "Leather", "Oud"],
-  ["oud-noir", "Oud Noir", "royal-oud", 7200, 4, true, "#6b1d2a", light, "Black pepper", "Incense", "Oud"],
-  ["oud-blanc", "Oud Blanc", "royal-oud", 6900, 11, false, "#c9b48a", dark, "Cardamom", "Iris", "White oud"],
-  ["emeraude", "Emeraude", "jewels", 5600, 8, true, "#d9ad3c", dark, "Green fig", "Jasmine", "Vetiver"],
-  ["amethyste", "Améthyste", "jewels", 5600, 14, false, "#6a46b0", light, "Plum", "Violet", "Musk"],
-  ["rouge", "Rouge", "jewels", 5400, 5, false, "#e9dccb", dark, "Raspberry", "Rose", "Amber"],
-  ["azur", "Azur", "jewels", 4900, 18, false, "#d8c7a0", dark, "Bergamot", "Sea salt", "Cedar"],
-  ["ambre-dore", "Ambre Doré", "warm", 5200, 10, false, "#1f4a52", light, "Orange peel", "Honey", "Amber"],
-  ["santal", "Santal", "warm", 5200, 7, false, "#e4d3b6", dark, "Nutmeg", "Sandalwood", "Tonka"],
-  ["elixir-amber", "Elixir Amber", "warm", 4800, 4, false, "#27533f", light, "Saffron", "Cinnamon", "Vanilla"],
-  ["elixir", "Elixir", "signature", 4200, 7, true, "#c8a252", dark, "Cardamom", "Lavender", "Vetiver"],
-  ["noir", "Noir", "signature", 4500, 12, false, "#8a2233", light, "Bergamot", "Damask rose", "Leather"],
-  ["velour", "Velour", "signature", 4600, 9, false, "#d9ad3c", dark, "Cherry", "Peony", "Patchouli"],
-  ["blanc", "Blanc", "signature", 4300, 15, false, "#2f4a68", light, "Pear", "White tea", "Musk"],
+  ["oud-royale", "Oud Royale", "royal-oud", "unisex", 7800, 6, true, 0.668, light, "10 to 12 hours", "Cardamom, Saffron", "Amber, Rose", "Oud, Patchouli", "Smoky oud with green cardamom and warm resin."],
+  ["oud-sultan", "Oud Sultan", "royal-oud", "him", 7500, 9, true, 0.662, dark, "10 to 12 hours", "Saffron, Bergamot", "Amber, Leather", "Oud, Sandalwood", "Golden saffron and resin over dry oud."],
+  ["oud-noir", "Oud Noir", "royal-oud", "him", 7200, 4, true, 0.688, light, "12 hours or more", "Black pepper, Incense", "Leather, Smoked woods", "Oud, Charred cedar", "Dark smoke, leather and burnt wood."],
+  ["oud-blanc", "Oud Blanc", "royal-oud", "her", 6900, 11, false, 0.7, dark, "8 to 10 hours", "Jasmine, Bergamot", "White tea, Iris", "White oud, Musk", "Clean jasmine over pale, soft woods."],
+  ["emeraude", "Emeraude", "jewels", "unisex", 5600, 8, true, 0.652, light, "6 to 8 hours", "Lime, Bergamot", "Green fig, Leaves", "Oakmoss, Vetiver", "Sharp lime that settles into wet green moss."],
+  ["amethyste", "Améthyste", "jewels", "her", 5600, 14, true, 0.658, light, "7 to 9 hours", "Lavender, Plum", "Iris, Violet", "Musk, Amber", "Powdery iris and lavender with a soft finish."],
+  ["rouge", "Rouge", "jewels", "her", 5400, 5, false, 0.642, light, "7 to 9 hours", "Raspberry, Pink pepper", "Rose, Red currant", "Patchouli, Woods", "Red berries and rose petals with a little spice."],
+  ["azur", "Azur", "jewels", "him", 4900, 18, false, 0.645, light, "6 to 8 hours", "Lime, Sea salt", "Sage, Marine accord", "Driftwood, Musk", "Cold sea air, salt and fresh lime."],
+  ["ambre-dore", "Ambre Doré", "warm", "unisex", 5200, 10, false, 0.66, light, "9 to 11 hours", "Orange peel, Honey", "Amber, Benzoin", "Vanilla, Sandalwood", "Honeyed amber and vanilla, warm and close."],
+  ["santal", "Santal", "warm", "him", 5200, 7, false, 0.652, dark, "8 to 10 hours", "Cinnamon, Nutmeg", "Sandalwood, Cedar", "Tonka, Amber", "Creamy sandalwood with a stick of cinnamon."],
 ];
 
-// Sample picks. Admin sets this per perfume.
-const forHer = ["velour", "rouge", "amethyste", "blanc"];
-const forHim = ["noir", "oud-sultan", "santal", "azur"];
-
-const perfumes: Perfume[] = rows.map(([slug, name, collection, price, stock, elite, color, ink, top, heart, base]) => ({
-  slug, name, collection, price, stock, elite, color, ink,
+const perfumes: Perfume[] = rows.map(([slug, name, collection, audience, price, stock, elite, stand, ink, lasts, top, heart, base, feel]) => ({
+  slug, name, collection, audience, price, stock, elite, stand, ink, lasts, feel,
   image: `/img/p-${slug}.webp`,
+  scene: `/img/s-${slug}.webp`,
   sizeMl: 50,
-  audience: forHer.includes(slug) ? "her" : forHim.includes(slug) ? "him" : "unisex",
-  notes: { top: [top], heart: [heart], base: [base] },
+  notes: { top: top.split(", "), heart: heart.split(", "), base: base.split(", ") },
   tester: { sizeMl: 3, price: price >= 6000 ? 500 : 350 },
 }));
 
