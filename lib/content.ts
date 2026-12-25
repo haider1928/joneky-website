@@ -5,11 +5,12 @@ export const content = {
   email: "hello@jonekey.com", // TODO: confirm this inbox exists
   hero: {
     title: "Perfumes made in Lahore",
-    text: "Noir and Elixir in glass bottles. Read the notes, then wear a tester before you buy.",
-    primary: "See the perfumes",
-    secondary: "Try a tester first",
+    text: "Oud, amber and fresh scents in glass bottles. Wear a tester before you buy.",
+    primary: "Shop all perfumes",
+    secondary: "See the Elite collection",
   },
-  shelfTitle: "Pick a bottle",
+  iconsTitle: "Shop the icons",
+  eliteTitle: "The Elite collection",
   feature: { slug: "elixir", word: "ELIXIR", title: "Start with a tester", text: "A screen cannot carry scent. Wear it for a day, then decide on the full bottle." },
-  testersTitle: "Testers",
+  featured: ["oud-royale", "noir", "oud-sultan", "amethyste", "ambre-dore", "emeraude", "rouge"],
 };

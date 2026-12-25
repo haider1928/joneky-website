@@ -17,3 +17,8 @@ Next.js (App Router, TypeScript), plain CSS in `app/globals.css`, Supabase, host
 - Secret keys stay on the server. Prices and stock are computed on the server.
 
 Work on one task at a time, on a branch, and open a pull request.
+
+## Storefront (added in patch 2)
+- Pages: `/`, `/shop`, `/perfumes/[slug]`. The bag lives in `components/Bag.tsx` (localStorage).
+- Admin must control: perfumes, collections, the `elite` flag, card colours, homepage text and the featured list in `lib/content.ts`.
+- Checkout is not built. Never trust bag prices from the browser; recompute them on the server.
