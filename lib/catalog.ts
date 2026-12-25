@@ -43,7 +43,7 @@ const rows: Row[] = [
   ["santal", "Santal", "warm", 5200, 7, false, "#e4d3b6", dark, "Nutmeg", "Sandalwood", "Tonka"],
   ["elixir-amber", "Elixir Amber", "warm", 4800, 4, false, "#27533f", light, "Saffron", "Cinnamon", "Vanilla"],
   ["elixir", "Elixir", "signature", 4200, 7, true, "#c8a252", dark, "Cardamom", "Lavender", "Vetiver"],
-  ["noir", "Noir", "signature", 4500, 12, true, "#8a2233", light, "Bergamot", "Damask rose", "Leather"],
+  ["noir", "Noir", "signature", 4500, 12, false, "#8a2233", light, "Bergamot", "Damask rose", "Leather"],
   ["velour", "Velour", "signature", 4600, 9, false, "#d9ad3c", dark, "Cherry", "Peony", "Patchouli"],
   ["blanc", "Blanc", "signature", 4300, 15, false, "#2f4a68", light, "Pear", "White tea", "Musk"],
 ];
