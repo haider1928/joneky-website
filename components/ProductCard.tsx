@@ -2,9 +2,9 @@ import Link from "next/link";
 import { AddButton } from "./Bag";
 import { type Perfume, rupees, stockLabel } from "@/lib/catalog";
 
-export default function ProductCard({ p, style, className = "" }: { p: Perfume; style?: React.CSSProperties; className?: string }) {
+export default function ProductCard({ p, style, offstage }: { p: Perfume; style?: React.CSSProperties; offstage?: boolean }) {
   return (
-    <article className={`card ${className}`} style={{ background: p.color, color: p.ink, ...style }}>
+    <article className="card" inert={offstage} style={{ background: p.color, color: p.ink, ...style }}>
       <Link href={`/perfumes/${p.slug}`}>
         <h3>{p.name}</h3>
         <img src={p.image} alt={`${p.name} bottle`} loading="lazy" />

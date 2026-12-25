@@ -9,21 +9,26 @@ export type Perfume = {
   stock: number | null; // null hides the counter
   elite: boolean; // shown in the Elite display case
   collection: string; // Collection slug
+  audience: "her" | "him" | "unisex";
   notes: { top: string[]; heart: string[]; base: string[] };
   tester: { sizeMl: number; price: number } | null;
 };
 
-export type Collection = { slug: string; lead: string; name: string; color: string };
+export type Collection = { slug: string; lead: string; name: string; color: string; background: string };
 
 // While true, the site shows a "sample data" bar.
 export const isSample = true;
 
-const collections: Collection[] = [
-  { slug: "royal-oud", lead: "The Royal", name: "OUD", color: "#3d2410" },
-  { slug: "jewels", lead: "The Jewel", name: "TONES", color: "#2b1540" },
-  { slug: "warm", lead: "Amber and", name: "WOOD", color: "#5a2b0c" },
-  { slug: "signature", lead: "Our", name: "SIGNATURES", color: "#3a0f1a" },
-];
+const collections: Collection[] = (
+  [
+    ["royal-oud", "The Royal", "OUD", "#2a211b"],
+    ["jewels", "The Jewel", "TONES", "#2a0a22"],
+    ["warm", "Amber and", "WOOD", "#4a2c1b"],
+    ["signature", "Our", "SIGNATURES", "#451017"],
+    ["for-her", "For", "HER", "#8a555c"],
+    ["for-him", "For", "HIM", "#1d1d1f"],
+  ] as const
+).map(([slug, lead, name, color]) => ({ slug, lead, name, color, background: `/img/bg-${slug}.webp` }));
 
 const light = "#f4ecdd";
 const dark = "#1a130b";
@@ -48,10 +53,15 @@ const rows: Row[] = [
   ["blanc", "Blanc", "signature", 4300, 15, false, "#2f4a68", light, "Pear", "White tea", "Musk"],
 ];
 
+// Sample picks. Admin sets this per perfume.
+const forHer = ["velour", "rouge", "amethyste", "blanc"];
+const forHim = ["noir", "oud-sultan", "santal", "azur"];
+
 const perfumes: Perfume[] = rows.map(([slug, name, collection, price, stock, elite, color, ink, top, heart, base]) => ({
   slug, name, collection, price, stock, elite, color, ink,
   image: `/img/p-${slug}.webp`,
   sizeMl: 50,
+  audience: forHer.includes(slug) ? "her" : forHim.includes(slug) ? "him" : "unisex",
   notes: { top: [top], heart: [heart], base: [base] },
   tester: { sizeMl: 3, price: price >= 6000 ? 500 : 350 },
 }));
@@ -66,3 +76,5 @@ export async function getCollections(): Promise<Collection[]> {
 
 export const rupees = (n: number) => `Rs ${n.toLocaleString("en-PK")}`;
 export const stockLabel = (n: number | null) => (n === null ? "" : n === 0 ? "Sold out" : `${n} left`);
+// "For her" and "For him" come from `audience`, so a perfume can be in two places.
+export const inCollection = (p: Perfume, slug: string) => p.collection === slug || `for-${p.audience}` === slug;

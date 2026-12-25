@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import ProductCard from "./ProductCard";
-import type { Collection, Perfume } from "@/lib/catalog";
+import { type Collection, type Perfume, inCollection } from "@/lib/catalog";
 
 export default function ShopGrid({ collections, perfumes }: { collections: Collection[]; perfumes: Perfume[] }) {
   const [filter, setFilter] = useState("all");
@@ -11,7 +11,7 @@ export default function ShopGrid({ collections, perfumes }: { collections: Colle
     if (c && collections.some((x) => x.slug === c)) setFilter(c);
   }, [collections]);
 
-  const list = perfumes.filter((p) => filter === "all" || (filter === "elite" ? p.elite : p.collection === filter));
+  const list = perfumes.filter((p) => filter === "all" || (filter === "elite" ? p.elite : inCollection(p, filter)));
   if (sort === "low") list.sort((a, b) => a.price - b.price);
   if (sort === "high") list.sort((a, b) => b.price - a.price);
   const options = [["all", "All"], ["elite", "Elite"], ...collections.map((c) => [c.slug, `${c.lead} ${c.name.toLowerCase()}`])];

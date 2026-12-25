@@ -4,6 +4,8 @@ import Link from "next/link";
 import ProductCard from "./ProductCard";
 import type { Perfume } from "@/lib/catalog";
 
+const SLOTS = [-5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5];
+
 // Cards start stacked and fan open while the section scrolls up over the hero.
 export default function Fan({ title, perfumes }: { title: string; perfumes: Perfume[] }) {
   const ref = useRef<HTMLElement>(null);
@@ -26,15 +28,16 @@ export default function Fan({ title, perfumes }: { title: string; perfumes: Perf
     <section className="fan" ref={ref}>
       <header className="head"><h2>{title}</h2><Link href="/shop">See all</Link></header>
       <div className="fan-stage">
-        {perfumes.map((p, i) => {
-          const d = ((i - at + n + Math.floor(n / 2)) % n) - Math.floor(n / 2);
+        {/* A ring keyed by position: a card keeps sliding until it is off screen, then it is removed. */}
+        {n > 0 && SLOTS.map((d) => {
+          const p = perfumes[(((at + d) % n) + n) % n];
           return (
-            <ProductCard key={p.slug} p={p} className={Math.abs(d) > 2 ? "away" : ""}
+            <ProductCard key={at + d} p={p} offstage={Math.abs(d) > 2}
               style={{ "--d": d, "--a": Math.abs(d), zIndex: 10 - Math.abs(d) } as React.CSSProperties} />
           );
         })}
-        <button className="arrow prev" aria-label="Previous perfume" onClick={() => setAt((at - 1 + n) % n)}>‹</button>
-        <button className="arrow next" aria-label="Next perfume" onClick={() => setAt((at + 1) % n)}>›</button>
+        <button className="arrow prev" aria-label="Previous perfume" onClick={() => setAt((i) => i - 1)}>‹</button>
+        <button className="arrow next" aria-label="Next perfume" onClick={() => setAt((i) => i + 1)}>›</button>
       </div>
     </section>
   );

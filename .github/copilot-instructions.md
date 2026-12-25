@@ -22,3 +22,7 @@ Work on one task at a time, on a branch, and open a pull request.
 - Pages: `/`, `/shop`, `/perfumes/[slug]`. The bag lives in `components/Bag.tsx` (localStorage).
 - Admin must control: perfumes, collections, the `elite` flag, card colours, homepage text and the featured list in `lib/content.ts`.
 - Checkout is not built. Never trust bag prices from the browser; recompute them on the server.
+
+## Collections (patch 4)
+- Admin must control each collection's title, fallback colour and background image (upload to Supabase Storage).
+- Each perfume has `audience`: "her", "him" or "unisex". "For her" and "For him" are built from it (`inCollection`).
