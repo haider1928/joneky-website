@@ -15,7 +15,9 @@ export function useSwipe(onEnd: (dx: number) => void, onDrag?: (dx: number, el: 
   return {
     onPointerDown: (e: React.PointerEvent) => {
       swiped.current = false;
-      from.current = e.pointerType === "mouse" ? null : { x: e.clientX, y: e.clientY, live: false };
+      // A mouse may drag too at phone width, so a narrow desktop window behaves like a phone.
+      const off = e.pointerType === "mouse" && (e.button !== 0 || !window.matchMedia("(max-width: 760px)").matches);
+      from.current = off ? null : { x: e.clientX, y: e.clientY, live: false };
     },
     onPointerMove: (e: React.PointerEvent<HTMLElement>) => {
       const s = from.current;
@@ -29,6 +31,7 @@ export function useSwipe(onEnd: (dx: number) => void, onDrag?: (dx: number, el: 
     },
     onPointerUp: finish,
     onPointerCancel: finish,
+    onDragStart: (e: React.DragEvent) => e.preventDefault(), // no ghost image while mouse-dragging
     // A swipe must not also open the card under the finger.
     onClickCapture: (e: React.MouseEvent) => {
       if (!swiped.current) return;
