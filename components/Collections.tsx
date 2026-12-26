@@ -3,8 +3,9 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { type Collection, type Perfume, inCollection } from "@/lib/catalog";
 import ProductCard from "./ProductCard";
+import { useSwipe } from "./useSwipe";
 
-const SECONDS = 3;
+const SECONDS = 1.5;
 
 // Moves to the next collection on its own while the section is on screen.
 // Waits while a card is being looked at, or after "Pause".
@@ -24,15 +25,18 @@ export default function Collections({ collections, perfumes }: { collections: Co
   useEffect(() => {
     if (!seen || stopped) return;
     const t = setInterval(() => {
-      if (!ref.current?.querySelector(".card:hover, .card.open, :focus-visible")) setAt((i) => (i + 1) % collections.length);
+      if (!ref.current?.querySelector(".card.hot, .card.open, :focus-visible")) setAt((i) => (i + 1) % collections.length);
     }, SECONDS * 1000);
     return () => clearInterval(t);
   }, [at, seen, stopped, collections.length]);
 
+  const swipe = useSwipe((dx) => {
+    if (Math.abs(dx) > 40) setAt((i) => (i - Math.sign(dx) + collections.length) % collections.length);
+  });
   const c = collections[at];
   if (!c) return null;
   return (
-    <section className="collections" ref={ref} style={{ backgroundColor: c.color }}>
+    <section id="collections" className="collections" ref={ref} {...swipe} style={{ backgroundColor: c.color }}>
       {collections.map((x, i) => (
         <div key={x.slug} className={i === at ? "scene on" : "scene"} style={{ backgroundImage: `url(${x.background})` }} aria-hidden="true" />
       ))}

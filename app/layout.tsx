@@ -4,7 +4,8 @@ import "@fontsource/cormorant-garamond/500.css";
 import "@fontsource/jost/400.css";
 import "@fontsource/jost/500.css";
 import "./globals.css";
-import BagProvider, { BagButton } from "@/components/Bag";
+import BagProvider from "@/components/Bag";
+import Header from "@/components/Header";
 import { getPerfumes } from "@/lib/catalog";
 import { content as c } from "@/lib/content";
 
@@ -21,11 +22,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     <html lang="en">
       <body>
         <BagProvider perfumes={perfumes}>
-          <header className="bar">
-            <Link href="/" className="logo">{logo}</Link>
-            <nav><Link href="/shop">Shop</Link><Link href="/#elite">Elite</Link><Link href="/#testers">Testers</Link></nav>
-            <BagButton />
-          </header>
+          <Header brand={c.brand} perfumes={perfumes} />
           {children}
           <footer className="foot">
             <span className="logo">{logo}</span>

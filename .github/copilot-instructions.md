@@ -31,3 +31,7 @@ Work on one task at a time, on a branch, and open a pull request.
 - `components/ProductCard.tsx` is the only product card. Use it everywhere.
 - New perfume fields: `scene` (3:4 background with a plinth), `stand` (0 to 1, where the bottle sits), `ink`, `feel`, `lasts`. Admin must edit all of them and upload scene and cut-out to Storage. `color` is gone.
 - All catalogue values are invented demo data. Replace with real data before publishing.
+
+## Header and phone behaviour (patch 6)
+- `components/Header.tsx` is the floating header. Its search filters the catalogue passed from the layout.
+- `components/useSwipe.ts`: phones swipe the sliders (no arrows). Elite cases run a light sequence on phones.

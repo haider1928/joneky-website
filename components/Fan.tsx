@@ -3,9 +3,10 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import ProductCard from "./ProductCard";
 import type { Perfume } from "@/lib/catalog";
+import { useSwipe } from "./useSwipe";
 
 const SLOTS = [-5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5];
-const SECONDS = 2;
+const SECONDS = 1.5;
 
 // Cards start stacked and fan open while the section scrolls up over the hero.
 export default function Fan({ title, perfumes }: { title: string; perfumes: Perfume[] }) {
@@ -26,7 +27,7 @@ export default function Fan({ title, perfumes }: { title: string; perfumes: Perf
   useEffect(() => {
     if (!seen || stopped) return;
     const t = setInterval(() => {
-      if (!ref.current?.querySelector(".card:hover, .card.open, :focus-visible")) setAt((i) => i + 1);
+      if (!ref.current?.querySelector(".card.hot, .card.open, .dragging, :focus-visible")) setAt((i) => i + 1);
     }, SECONDS * 1000);
     return () => clearInterval(t);
   }, [at, seen, stopped]);
@@ -43,13 +44,26 @@ export default function Fan({ title, perfumes }: { title: string; perfumes: Perf
     return () => window.removeEventListener("scroll", move);
   }, []);
 
+  // Phones: cards follow the finger, then settle on the nearest one.
+  const swipe = useSwipe(
+    (dx) => {
+      const step = (ref.current?.querySelector<HTMLElement>(".card")?.offsetWidth ?? 260) * 0.55;
+      const moved = Math.round(-dx / step) || (Math.abs(dx) > 30 ? -Math.sign(dx) : 0);
+      setAt((i) => i + Math.max(-3, Math.min(3, moved)));
+    },
+    (dx, el) => {
+      el.style.setProperty("--drag", `${dx}px`);
+      el.classList.toggle("dragging", dx !== 0);
+    },
+  );
+
   return (
     <section className="fan" ref={ref}>
       <header className="head">
         <h2>{title}</h2>
         <span><button className="hold" onClick={() => setStopped(!stopped)}>{stopped ? "Play" : "Pause"}</button><Link href="/shop">See all</Link></span>
       </header>
-      <div className="fan-stage">
+      <div className="fan-stage" {...swipe}>
         {/* A ring keyed by position: a card keeps sliding until it is off screen, then it is removed. */}
         {n > 0 && SLOTS.map((d) => {
           const p = perfumes[(((at + d) % n) + n) % n];

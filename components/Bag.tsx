@@ -83,11 +83,6 @@ export default function BagProvider({ perfumes, children }: { perfumes: Perfume[
   );
 }
 
-export function BagButton() {
-  const { open, count } = useBag();
-  return <button className="bag-btn" onClick={open}>Bag ({count})</button>;
-}
-
 export function AddButton({ slug, kind, className = "btn", children, label, disabled }:
   { slug: string; kind?: "bottle" | "tester"; className?: string; children: React.ReactNode; label?: string; disabled?: boolean }) {
   const { add } = useBag();

@@ -11,6 +11,10 @@ const layers = ["top", "heart", "base"] as const;
 export default function ProductCard({ p, style, offstage }: { p: Perfume; style?: React.CSSProperties; offstage?: boolean }) {
   const ref = useRef<HTMLElement>(null);
   const [open, setOpen] = useState(false);
+  const [hot, setHot] = useState(false); // mouse only, so touch never leaves a card stuck open
+  const place = (style as Record<string, unknown> | undefined)?.["--d"];
+
+  useEffect(() => setOpen(false), [place]);
 
   useEffect(() => {
     if (!open) return;
@@ -31,7 +35,9 @@ export default function ProductCard({ p, style, offstage }: { p: Perfume; style?
   };
 
   return (
-    <article ref={ref} className={open ? "card open" : "card"} inert={offstage} onPointerMove={follow} onPointerLeave={rest}
+    <article ref={ref} className={`card${open ? " open" : ""}${hot ? " hot" : ""}`} inert={offstage} onPointerMove={follow}
+      onPointerEnter={(e) => e.pointerType === "mouse" && setHot(true)}
+      onPointerLeave={(e) => { setHot(false); rest(e); }}
       style={{ "--ink-top": p.ink, "--stand": p.stand, ...style } as React.CSSProperties}>
       <div className="face">
         <Link href={`/perfumes/${p.slug}`}
